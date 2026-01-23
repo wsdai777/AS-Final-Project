@@ -23,7 +23,7 @@ class LoginActivity : AppCompatActivity() {
 
         val emailEditText = findViewById<EditText>(R.id.edit_text_email)
         val passwordEditText = findViewById<EditText>(R.id.edit_text_password)
-        val loginButton = findViewById<Button>(R.id.button_login)
+        val loginButton = findViewById<Button>(R.id.login_button)
 
         loginButton.setOnClickListener {
             val email = emailEditText.text.toString().trim()

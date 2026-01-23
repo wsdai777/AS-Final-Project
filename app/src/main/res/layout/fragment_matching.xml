@@ -1,14 +1,77 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/off_white_background"
-    android:orientation="vertical">
+    android:background="@color/off_white_background">
 
+    <!-- 配對卡片視圖 -->
     <com.yuyakaido.android.cardstackview.CardStackView
         android:id="@+id/card_stack_view"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:padding="16dp" />
+        android:padding="8dp"
+        android:visibility="gone" />
 
-</LinearLayout>
+    <!-- 尚未填寫資料的提示佈局 -->
+    <LinearLayout
+        android:id="@+id/layout_incomplete_profile"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:padding="32dp"
+        android:visibility="gone">
+        <ImageView
+            android:layout_width="120dp"
+            android:layout_height="120dp"
+            android:src="@drawable/ic_launcher_foreground"
+            android:tint="@color/jinder_blue_purple" />
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:text="尚未完成個人檔案"
+            android:textColor="@color/jinder_blue_purple"
+            android:textSize="20sp"
+            android:textStyle="bold" />
+        <TextView
+            android:id="@+id/text_view_incomplete_hint"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:gravity="center"
+            android:text="請先前往「個人檔案」分頁填寫您的詳細資訊，完成後即可開始探索配對！"
+            android:textColor="@android:color/darker_gray" />
+    </LinearLayout>
+
+    <!-- 查無結果的提示佈局 -->
+    <LinearLayout
+        android:id="@+id/layout_no_results"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:padding="32dp"
+        android:visibility="gone">
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="🔍 找不到符合條件的人選"
+            android:textColor="@color/jinder_blue_purple"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="試著放寬篩選條件，或是晚點再來看看吧！"
+            android:textColor="@android:color/darker_gray" />
+    </LinearLayout>
+
+    <ProgressBar
+        android:id="@+id/progress_bar_matching"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center" />
+
+</FrameLayout>

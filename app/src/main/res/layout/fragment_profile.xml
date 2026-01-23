@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/off_white_background"
@@ -17,12 +18,19 @@
             android:layout_height="wrap_content"
             android:orientation="vertical">
 
-            <ImageView
+            <!-- 圓形頭像 -->
+            <com.google.android.material.imageview.ShapeableImageView
                 android:id="@+id/image_view_profile"
                 android:layout_width="120dp"
                 android:layout_height="120dp"
                 android:layout_gravity="center_horizontal"
-                android:src="@drawable/ic_launcher_foreground" />
+                android:scaleType="centerCrop"
+                android:src="@drawable/ic_launcher_foreground"
+                app:shapeAppearanceOverlay="@style/CircleImage"
+                android:background="@color/white"
+                android:padding="2dp"
+                app:strokeColor="@color/jinder_blue_purple"
+                app:strokeWidth="2dp"/>
 
             <Button
                 android:id="@+id/button_upload_photo"
@@ -31,42 +39,191 @@
                 android:layout_gravity="center_horizontal"
                 android:text="上傳照片" />
 
-            <EditText
-                android:id="@+id/edit_text_age"
+            <!-- 姓名 -->
+            <com.google.android.material.textfield.TextInputLayout
+                style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
-                android:hint="年齡" />
+                android:hint="姓名"
+                app:boxStrokeColor="@color/jinder_blue_purple"
+                app:hintTextColor="@color/jinder_blue_purple">
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/edit_text_name"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="textPersonName" />
+            </com.google.android.material.textfield.TextInputLayout>
 
-            <EditText
-                android:id="@+id/edit_text_skills"
+            <!-- 年齡 -->
+            <com.google.android.material.textfield.TextInputLayout
+                style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:hint="專長" />
+                android:layout_marginTop="12dp"
+                android:hint="年齡"
+                app:boxStrokeColor="@color/jinder_blue_purple"
+                app:hintTextColor="@color/jinder_blue_purple">
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/edit_text_age"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="number" />
+            </com.google.android.material.textfield.TextInputLayout>
 
-            <EditText
-                android:id="@+id/edit_text_personality"
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:hint="個性" />
+                android:layout_marginTop="16dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="所在地"
+                    android:textSize="16sp" />
+                <Spinner
+                    android:id="@+id/spinner_city"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:entries="@array/cities_array" />
+            </LinearLayout>
 
-            <EditText
-                android:id="@+id/edit_text_position"
+            <!-- 職位與專長 -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="想應徵的職位 (可多個)"
+                android:textSize="16sp" />
+            <com.google.android.material.chip.ChipGroup
+                android:id="@+id/chip_group_positions"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content" />
+            <Button
+                android:id="@+id/button_add_position"
+                style="@style/Widget.Material3.Button.TextButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="+ 新增職位" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="專長"
+                android:textSize="16sp" />
+            <com.google.android.material.chip.ChipGroup
+                android:id="@+id/chip_group_skills"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content" />
+            <Button
+                android:id="@+id/button_add_skill"
+                style="@style/Widget.Material3.Button.TextButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="+ 新增專長" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="學歷"
+                android:textSize="16sp" />
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:hint="想應徵的職位" />
+                android:orientation="horizontal">
+                <Spinner
+                    android:id="@+id/spinner_education_type"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:entries="@array/education_type_array" />
+                <Spinner
+                    android:id="@+id/spinner_degree"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:entries="@array/degree_array" />
+            </LinearLayout>
 
-            <EditText
-                android:id="@+id/edit_text_experience"
+            <com.google.android.material.textfield.TextInputLayout
+                style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:hint="學經歷" />
+                android:layout_marginTop="8dp"
+                android:hint="校系名稱"
+                app:boxStrokeColor="@color/jinder_blue_purple"
+                app:hintTextColor="@color/jinder_blue_purple">
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/edit_text_school"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="text" />
+            </com.google.android.material.textfield.TextInputLayout>
 
-            <EditText
-                android:id="@+id/edit_text_introduction"
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="經歷"
+                android:textSize="16sp" />
+            <Spinner
+                android:id="@+id/spinner_experience"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:hint="自我介紹" />
+                android:entries="@array/experience_array" />
+
+            <com.google.android.material.textfield.TextInputLayout
+                style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:hint="詳細經歷描述"
+                app:boxStrokeColor="@color/jinder_blue_purple"
+                app:hintTextColor="@color/jinder_blue_purple">
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/edit_text_experience"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="top"
+                    android:inputType="textMultiLine"
+                    android:minLines="2" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <com.google.android.material.textfield.TextInputLayout
+                style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:hint="個性"
+                app:boxStrokeColor="@color/jinder_blue_purple"
+                app:hintTextColor="@color/jinder_blue_purple">
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/edit_text_personality"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="text" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <com.google.android.material.textfield.TextInputLayout
+                style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:hint="自我介紹"
+                app:boxStrokeColor="@color/jinder_blue_purple"
+                app:hintTextColor="@color/jinder_blue_purple">
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/edit_text_introduction"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="top"
+                    android:inputType="textMultiLine"
+                    android:minLines="3" />
+            </com.google.android.material.textfield.TextInputLayout>
         </LinearLayout>
 
         <!-- Employer Profile Section -->
@@ -77,31 +234,81 @@
             android:orientation="vertical"
             android:visibility="gone">
 
+            <!-- 圓形公司 Logo -->
+            <com.google.android.material.imageview.ShapeableImageView
+                android:id="@+id/image_view_company_logo"
+                android:layout_width="120dp"
+                android:layout_height="120dp"
+                android:layout_gravity="center_horizontal"
+                android:scaleType="centerCrop"
+                android:src="@drawable/ic_launcher_foreground"
+                app:shapeAppearanceOverlay="@style/CircleImage"
+                android:background="@color/white"
+                android:padding="2dp"
+                app:strokeColor="@color/jinder_blue_purple"
+                app:strokeWidth="2dp"/>
+
+            <Button
+                android:id="@+id/button_upload_logo"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
+                android:text="上傳公司Logo" />
+
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
                 android:text="公司檔案"
                 android:textSize="20sp"
                 android:textStyle="bold" />
 
-            <EditText
-                android:id="@+id/edit_text_company_name"
+            <com.google.android.material.textfield.TextInputLayout
+                style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:hint="公司名稱" />
+                android:layout_marginTop="12dp"
+                android:hint="公司名稱"
+                app:boxStrokeColor="@color/jinder_blue_purple"
+                app:hintTextColor="@color/jinder_blue_purple">
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/edit_text_company_name"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="text" />
+            </com.google.android.material.textfield.TextInputLayout>
 
-            <EditText
-                android:id="@+id/edit_text_industry"
+            <com.google.android.material.textfield.TextInputLayout
+                style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:hint="產業" />
+                android:layout_marginTop="12dp"
+                android:hint="產業"
+                app:boxStrokeColor="@color/jinder_blue_purple"
+                app:hintTextColor="@color/jinder_blue_purple">
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/edit_text_industry"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="text" />
+            </com.google.android.material.textfield.TextInputLayout>
 
-            <EditText
-                android:id="@+id/edit_text_company_description"
+            <com.google.android.material.textfield.TextInputLayout
+                style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:hint="公司簡介" />
+                android:layout_marginTop="12dp"
+                android:hint="公司簡介"
+                app:boxStrokeColor="@color/jinder_blue_purple"
+                app:hintTextColor="@color/jinder_blue_purple">
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/edit_text_company_description"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="top"
+                    android:inputType="textMultiLine"
+                    android:minLines="3" />
+            </com.google.android.material.textfield.TextInputLayout>
 
             <TextView
                 android:layout_width="wrap_content"
@@ -133,6 +340,7 @@
             android:layout_height="wrap_content"
             android:layout_gravity="center_horizontal"
             android:layout_marginTop="24dp"
+            android:layout_marginBottom="32dp"
             android:text="儲存" />
 
     </LinearLayout>

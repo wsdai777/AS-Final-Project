@@ -1,3 +1,35 @@
 <resources>
     <string name="app_name">JINDER</string>
+    <string-array name="cities_array">
+        <item>不限地區</item>
+        <item>台北</item>
+        <item>新北</item>
+        <item>桃園</item>
+        <item>新竹</item>
+        <item>台中</item>
+        <item>嘉義</item>
+        <item>台南</item>
+        <item>高雄</item>
+        <item>其他</item>
+    </string-array>
+    <string-array name="education_type_array">
+        <item>不限類型</item>
+        <item>公立</item>
+        <item>私立</item>
+    </string-array>
+    <string-array name="degree_array">
+        <item>不限學位</item>
+        <item>博士</item>
+        <item>碩士</item>
+        <item>學士</item>
+        <item>高中</item>
+    </string-array>
+    <string-array name="experience_array">
+        <item>不限經驗</item>
+        <item>無經驗</item>
+        <item>一年以下</item>
+        <item>一～三年</item>
+        <item>三～五年</item>
+        <item>五年以上</item>
+    </string-array>
 </resources>

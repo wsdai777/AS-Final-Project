@@ -1,5 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="jinder_blue_purple">#5A4FCF</color>
+    <!-- JINDER 自定義色系 -->
+    <color name="jinder_blue_purple">#7E74D1</color>
     <color name="off_white_background">#FDFBF5</color>
+    <color name="soft_purple">#B39DDB</color>
+    <color name="soft_purple_light">#D1C4E9</color>
+
+    <!-- 基礎顏色定義（修正編譯錯誤所需） -->
+    <color name="white">#FFFFFF</color>
+    <color name="black">#000000</color>
+    <color name="gray">#888888</color>
 </resources>

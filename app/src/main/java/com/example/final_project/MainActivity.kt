@@ -65,23 +65,4 @@ class MainActivity : AppCompatActivity() {
             startActivity(intent)
         }
     }
-
-    override fun onStart() {
-        super.onStart()
-        val currentUser = auth.currentUser
-        if (currentUser != null) {
-            db.collection("users").document(currentUser.uid).get().addOnSuccessListener { document ->
-                val role = document.getString("role")
-                val intent = if (role == "employee") {
-                    Intent(this, EmployeeActivity::class.java)
-                } else {
-                    Intent(this, EmployerActivity::class.java)
-                }
-                startActivity(intent)
-                finish()
-            }.addOnFailureListener {
-                // Stay on MainActivity if DB call fails, allowing user to try logging in again.
-            }
-        }
-    }
 }
